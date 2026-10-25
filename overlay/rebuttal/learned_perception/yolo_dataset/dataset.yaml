@@ -1,0 +1,5 @@
+path: /home/saurbh/IsaacLab/rebuttal/learned_perception/yolo_dataset
+train: images/train
+val: images/val
+names:
+  0: target
