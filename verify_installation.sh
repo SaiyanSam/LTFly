@@ -56,9 +56,23 @@ echo
 
 cd "${ISAACLAB_DIR}"
 
-./isaaclab.sh -p - <<'PY'
-import sys
+if ! python -c "import torch" >/dev/null 2>&1; then
+    echo "[FAIL] PyTorch is not available in the active environment."
+    echo
+    echo "Activate the IsaacLab Conda environment first:"
+    echo
+    echo "  conda activate isaaclab"
+    echo
+    exit 1
+fi
 
+./isaaclab.sh -p - <<'PY'
+from isaaclab.app import AppLauncher
+
+app_launcher = AppLauncher(headless=True)
+simulation_app = app_launcher.app
+
+import sys
 print("Python:", sys.version)
 
 import torch
@@ -70,8 +84,11 @@ print("IsaacLab import: PASS")
 import isaaclab_tasks
 print("IsaacLab Tasks import: PASS")
 
-print("Basic Python verification: PASS")
+simulation_app.close()
+
+print("Basic IsaacLab runtime verification: PASS")
 PY
+
 
 
 echo
