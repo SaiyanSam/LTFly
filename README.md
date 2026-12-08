@@ -45,3 +45,11 @@ cd ~/PACE
 ```
 
 Generated logs, datasets, checkpoints, and experiment outputs are not included.
+
+---
+
+## Setup Notes
+
+- **TensorDict / PyTorch compatibility:** with the tested `torch 2.7.0+cu128` setup, use `tensordict==0.8.3`. Newer TensorDict versions may fail during RSL-RL startup.
+  ```bash
+  python -m pip install --no-cache-dir --force-reinstall --no-deps "tensordict==0.8.3"
